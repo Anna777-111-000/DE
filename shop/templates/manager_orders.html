@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+</head>
+    <style>
+        * { font-family: Calibri; }
+        table {
+            border-collapse: collapse;
+            where: 80%
+        }
+        .th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        th {
+            background-color: #70B2AF;
+        }
+    </style>
+<body>
+    <h1>Заказы</h1>
+    <table>
+        <tr><th>№</th><th>Дата</th><th>Клиент</th></tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.number }}</td>
+            <td>{{ order.date }}</td>
+            <td>{{ order.userid.ferstname }} {{ order.userid.name }} {{ order.userid.surname }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'home' %}">На главную</a>
+</body>
+</html>
